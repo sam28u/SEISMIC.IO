@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📡 SEISMIC.IO | Advanced Tectonic Surveillance
 
-## Getting Started
+A high-performance, real-time seismic monitoring dashboard built with Next.js 15 and Bun. This platform synchronizes global tectonic data from the USGS with localized atmospheric telemetry from OpenWeatherMap.
 
-First, run the development server:
+## 🛠️ Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Runtime:** [Bun](https://bun.sh) (Fast all-in-one JavaScript runtime)
+- **Framework:** Next.js 15 (App Router)
+- **Mapping:** React-Leaflet / Leaflet.js
+- **Styling:** Tailwind CSS (Bento Grid Architecture)
+- **State Management:** React Hooks (useCallback, useMemo, useRef)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛰️ Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Independent Syncing:** Seismic data and user geolocation are fetched in parallel to prevent UI blocking.
+- **Atmospheric Handshake:** Every seismic node selection triggers a "Satellite Deep-Scan" to fetch real-time weather at the epicenter.
+- **Smart Vectoring:** Automatic "Welcome Zoom" to user location with session-locking to prevent map snap-back.
+- **Bento UI:** High-density data visualization optimized for mission-critical surveillance.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Quick Start
 
-## Learn More
+1. **Clone the Repository**
+   ```bash
+   git clone [https://github.com/your-username/seismic-io.git](https://github.com/your-username/seismic-io.git)
+   cd seismic-io
+   ```
+2. **Install Dependencies**
+    ```
+    bun install
+    ```
+3. **Configure Environment Variables**
+    
+    Create a .env.local file in the root directory:
+    ```
+    NEXT_PUBLIC_WEATHER_KEY=your_openweathermap_api_key
+    ```
+    Get your API key at https://openweathermap.org/api
+4. **Run Development Server**
+    ```
+    bun dev
+    ```
+## 📂 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+    /app: Next.js App Router and main dashboard logic.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    /components: Modular UI components including the Leaflet Map integration.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+    /public: Static assets and iconography.
 
-## Deploy on Vercel
+## 📝 License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is open-source and available under the MIT License.
